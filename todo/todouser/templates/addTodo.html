@@ -1,0 +1,13 @@
+{% extends 'base.html'%}
+{% block navbar %}
+<h1> Add Todo</h1> 
+<div class="d-flex justify-content-center">
+    <form action="" method="post">
+        {% csrf_token %}
+        <table class="table">
+            {{form.as_table}}
+        </table>
+        <button class="btn btn-success">Add</button>
+    </form>
+</div>
+{% endblock navbar %}

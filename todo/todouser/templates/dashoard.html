@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block navbar %}
+      <h1>Welcome to Todo,{{request.user}}</h1>
+
+      {% if messages %}
+    {% for msg in messages %}
+
+    {% if msg.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>{{msg}}</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+ </div>
+    {% endif %}
+
+    {% endfor %}
+    {% endif %}
+   
+
+    <!--Table creation-->
+  
+    <table class="table table-dark">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in todos %}
+        <tr>
+          <td>{{i.id}}</td>
+          <td>{{i.title}}</td>
+          <td>{{i.description}}</td>
+          <td>
+            <a href="{% url 'edittodo' i.id %}" class="btn btn-warning me-2">Edit</a>
+            <a href="{% url 'deltodo' i.id %}" class="btn btn-success me-2">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    
+ {% endblock navbar%}
